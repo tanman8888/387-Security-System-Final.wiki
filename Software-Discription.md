@@ -126,20 +126,14 @@ The chip then needs to be initialized in the setup loop as shown below and if it
 
 My method for detecting whether or not the touch pass code was entered correctly was quite simple. All that I did was create an array with the desired pass code in the beginning of the code. I would then increment the a variable that holds the number of correct attempts that were mad in a row. In order to check for the correct sequence, I would check the array at the position of the correct attempts. If the guest is able to make enter the correct pass code, then the person will make it to the bottom of the method and return the number 1. If the user enters the wrong input, then the method will return a 0. The code below is a short example of this technique:
 
-```  touchReading = cap.touched();  // reads the capacative touch
+```touchReading = cap.touched();
   //delay(100);
-  // First determine is knock if Hard (HIGH) or Gentle (LOW)
-
   if (touchReading==touch1) { //if its the right touch value
- 
-    if (secretTouch[touchCounter] == touch1) {  //if the touch value is in the correct order
- 
+    if (secretTouch[touchCounter] == touch1) {  //if the touch value is in the correct order 
       //The touch was correct, iterate the counter.
       touchCounter++;
       Serial.print("Correct");Serial.println(touchReading);
- 
-    } else {
- 
+    } else { 
       //The touch was incorrect, reset the counter
       touchCounter = 0;
       Serial.println("Fail - You are a spy!");
