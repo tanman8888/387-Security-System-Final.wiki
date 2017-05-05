@@ -126,7 +126,8 @@ The chip then needs to be initialized in the setup loop as shown below and if it
 
 My method for detecting whether or not the touch pass code was entered correctly was quite simple. All that I did was create an array with the desired pass code in the beginning of the code. I would then increment the a variable that holds the number of correct attempts that were mad in a row. In order to check for the correct sequence, I would check the array at the position of the correct attempts. If the guest is able to make enter the correct pass code, then the person will make it to the bottom of the method and return the number 1. If the user enters the wrong input, then the method will return a 0. The code below is a short example of this technique:
 
-```touchReading = cap.touched();
+```
+touchReading=cap.touched();
   //delay(100);
   if (touchReading==touch1) { //if its the right touch value
     if (secretTouch[touchCounter] == touch1) {  //if the touch value is in the correct order 
