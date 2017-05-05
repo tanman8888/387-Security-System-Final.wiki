@@ -50,9 +50,10 @@ The receiver is then setup in the setup loop as shown below:
 
 The receiver can then read incoming signals with the following patter:
 
-  if(vw_get_message(message, &messageLength))//the function "vw_get_message()" verifies a message has been recieved                                           
-  ```{                                            // and stores the message in a variable (from virtualwire library)
- for (int i = 0; i < messageLength; i++)//printing data recieved from RF transission
+  ```if(vw_get_message(message, &messageLength))//the function "vw_get_message()" verifies a message has been recieved                                           
+  {                                            // and stores the message in a variable (from virtualwire library)
+````
+ ```for (int i = 0; i < messageLength; i++)//printing data recieved from RF transission
     {
       Serial.print(message[i]); //print the message
       Serial.print(" ");
