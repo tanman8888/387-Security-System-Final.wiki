@@ -65,3 +65,6 @@ The receiver can then read incoming signals with the pattern below. The function
 ````
 
 Essentially all that it is doing is checking to see if there is an incoming signal and then if it matches a certain value that corresponds to the previously determined variables, then it does the corresponding reaction. This type of communication system is very simple, but it allowed for easy integration into my project.
+
+**Door:**
+
