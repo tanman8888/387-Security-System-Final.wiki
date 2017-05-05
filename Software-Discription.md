@@ -111,8 +111,6 @@ Adafruit_CAP1188 cap = Adafruit_CAP1188();
 const int secretTouch[touchLength] = {1,8,4,2};
 ````
 
-
-
 The chip then needs to be initialized in the setup loop as shown below and if it isn't found, then the system will get stuck in a loop:
 
 ```  // Initialize the sensor, if using i2c you can pass in the i2c address
@@ -143,6 +141,7 @@ touchReading=cap.touched();
   }
 ````
 
+**Knock Checker:**
 
 
 **State Diagram:**
