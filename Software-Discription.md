@@ -36,7 +36,8 @@ byte messageLength = VW_MAX_MESSAGE_LEN;
 
 Just like the transmitting end, you need to declare which pin will read the incoming data, for me I used pin 7. This is shown below:
 
-```const int recPin = 7; //data line from RF reciever
+```
+const int recPin = 7; //data line from RF reciever
 ````
 
 The receiver is then setup in the setup loop as shown below:
