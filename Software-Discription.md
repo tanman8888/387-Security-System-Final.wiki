@@ -144,6 +144,24 @@ touchReading=cap.touched();
 
 **Knock Checker:**
 
+The piezo element creates a varying voltage, which can be read from one of the analog pins of the Arduino. The logic behind detecting the knock sequence is similar to the touch pass code. The big difference is that I had to set up thresholds that would determine the type of knock that was made. It increments the array that was set up earlier in the code to check if the sequence is correct. An simple example of this method is shown below:
+
+```  if (sensorReading >= thresholdHIGH) {
+ 
+    //Check to see if a Hard Knock matches the Secret Knock in the correct sequence.
+    if (secretKnock[secretCounter] == 1) {
+ 
+      //The Knock was correct, iterate the counter.
+      secretCounter++;
+      Serial.println("Correct");
+ 
+    } else {
+ 
+      //The Knock was incorrect, reset the counter
+      secretCounter = 0;
+      Serial.println("Fail - You are a spy!");
+    }
+````
 
 **State Diagram:**
 
