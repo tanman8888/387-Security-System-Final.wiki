@@ -68,3 +68,7 @@ Essentially all that it is doing is checking to see if there is an incoming sign
 
 **Door:**
 
+
+**State Diagram:**
+
+![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/simple%20state%20diagram.PNG)
