@@ -54,7 +54,8 @@ The receiver can then read incoming signals with the following patter:
   {                                            // and stores the message in a variable (from virtualwire library)
     for (int i = 0; i < messageLength; i++)//printing data recieved from RF transission
     {
-      Serial.print(message[i]); //print the message
+````
+     ``` Serial.print(message[i]); //print the message
       Serial.print(" ");
       
       if(message[i] == 2) {
