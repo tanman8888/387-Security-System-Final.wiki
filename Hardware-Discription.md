@@ -36,6 +36,8 @@ This is a simple switch that is activated by either closing or opening the conne
 
 This kit consisted of one transmitter and one receiver. I needed something that would transmit data from one end of the steps to the other, so this was a good option. Overall, they were very easy to work with, but I ran into issues with using this and the capacative touch sensor at the same time. I was able to get around this by using a different mode on the capacative touch sensor. You will need to download the virtual wire zip that I have included in the example codes folder that is within the myProject file. You will then need to unzip this file into your library folder of your Arduino IDE.
 
+More info can be found at: https://www.amazon.com/SMAKN%C2%AE-433Mhz-Transmitter-Receiver-Arduino/dp/B00M2CUALS
+
 **LCD:**
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/LCD.PNG)
