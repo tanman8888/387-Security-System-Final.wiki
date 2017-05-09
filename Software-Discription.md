@@ -167,8 +167,9 @@ The piezo element creates a varying voltage, which can be read from one of the a
 
 I wanted to check when the doorknob was turned without the security codes being entered correctly. I was running into problem of the sensor not being activated when it was in various states. In order to get around this, I set it up as a raising interrupt as shown below:
 
-```attachInterrupt(0, tilt, RISING); //This creates an interrupt for when the value read at the tilt sensor is high
 ```
+attachInterrupt(0, tilt, RISING); //This creates an interrupt for when the value read at the tilt sensor is high
+````
 
 I'm then able to call my tilt method whenever there is a closed connection with the circuit is completed with the ball completing the circuit.
 
