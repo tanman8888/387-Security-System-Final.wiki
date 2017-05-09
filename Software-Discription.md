@@ -108,7 +108,8 @@ Adafruit_CAP1188 cap = Adafruit_CAP1188();
 ````
  The following code sets up the array that hold the touch pass code that the guest can enter:
 
-```const int touchLength2 = 4; //How many knocks are in your secret touch
+```
+const int touchLength2 = 4; //How many touches are in your secret touch
 const int secretTouch[touchLength] = {1,8,4,2};
 ````
 
