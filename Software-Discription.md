@@ -373,4 +373,40 @@ The LCD can then be used very easily wherever you want it. Remember that the LCD
         lcd.print("the touch entry");   //Finish the message
 ````
 
+**Receiving:**
 
+I've explained how RF works in the beginning of this page, but I though it would be helpful for you to see how the receiving end using the incoming data for useful to see it in action. I've provided comments to help you read through it:
+
+```
+  if (vw_get_message(message, &messageLength)) //the function "vw_get_message()" verifies a message has been recieved
+                                               // and stores the message in a variable (from virtualwire library)
+  { 
+    for (int i = 0; i < messageLength; i++)//printing data recieved from RF transission
+    {
+      Serial.print(message[i]); //print the message
+      Serial.print(" ");
+      
+      if(message[i] == 2) {   //Someone is trying the touch pass code
+        touchLCD();           //Call my method for touch entry, which writes to the LCD and buzzes the piezo
+      }
+      if(message[i] == 3) {   //Someone is knocking
+        knockLCD();           //Call my method for knock entry, which writes to the LCD and buzzes the piezo
+      }
+        if(message[i] == 4) { //If someone successfully opens the door
+        blink();              //blink to indicate that it received a message. I had this in the methods for the other messages
+        openLCD();            //Call my method for successful entry, which writes to the LCD and buzzes the piezo
+      }
+      if(message[i] == 5) {   //If there is a break in!!
+        breakInLCD();         //Call my method for break in, which writes to the LCD and buzzes the piezo!
+      }
+          if(message[i] == 6) {   //If the system is reset      
+          noTone(buzzerPin);      //Stop any buzzing that may still be going off. That is if the duration isn't through, but the system gets reset
+          lcd.clear();            //You have to clear the LCD screan if you want to write over something
+          lcd.print("All good");  //Print to the LCD that it's all good now
+      }
+    }
+    Serial.println("Found"); //"Found" prints if a message was recieved
+  }
+  Serial.println("Loop\n"); //"Loop" prints after a cycle of void loop() is completed
+  delay(500);   //This is needed to stay in sync with the receiving end
+````
