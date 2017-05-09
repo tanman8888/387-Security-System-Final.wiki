@@ -12,6 +12,8 @@ I used two Arduino Unos to operate this system simply because they are the cheap
 
 The piezo element was used to detect if there was a knock and the intensity of the knock. The piezo will create voltages when attached to ground on both ends while it is being vibrated. I was able to read this voltage with an analog pin on the Arduino. With this data, I was able to create a unique knocking pattern that could disable the alarm and allow the guest to enter. 
 
+More info can be found at: https://www.adafruit.com/product/1739
+
 **Capacitive Touch Sensor:**
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/cap.PNG)
@@ -54,6 +56,7 @@ The data sheet can be found at: https://github.com/tanman8888/387-Security-Syste
 
 This is exactly the same as the peizo element discussed above. The only difference between the two is the casing. I used this one to buzz when there is input from the door.
 
+The data sheet can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/dataSheets/piezoSpeakerDataSheet.pdf
 
 
 
