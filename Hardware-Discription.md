@@ -22,13 +22,15 @@ https://www.youtube.com/watch?v=iruxVBYgoxQ
 
 The following link provides help if you want to use the other modes: https://learn.adafruit.com/adafruit-cap1188-breakout/downloads
 
-
+The data sheet can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/dataSheets/CAP1188.pdf
 
 **Tilt Sensor:**
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/tilt%20sensor.PNG)
 
 This is a simple switch that is activated by either closing or opening the connection that is made with the little ball inside the sensor. I wanted something to detect when a door is opened. There were many options to choose from, but I thought that a simple and cheap solution to this would be a tilt sensor. Attaching one of these to a doorknob can read when the knob is turned. So for my project, I wanted it to trigger an interrupt with it was set to high while either the touch or knock pass codes weren't entered correctly.
+
+The data sheet can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/dataSheets/Ball-Rolling%20Switch%20AT.pdf
 
 **433Mhz Rf Transmitter and Receiver Link Kit:**
 
@@ -43,6 +45,8 @@ More info can be found at: https://www.amazon.com/SMAKN%C2%AE-433Mhz-Transmitter
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/LCD.PNG)
 
 I used an LCD screen to display what is going on at the door to the owner that's at the top of the steps. The LCD consists of two different lights that light across the screen and beneath it. When you write characters to the screen, the crystals turn into a liquid and for the shape that you write. The liquid is then cooled and forms a crystal. This is then displayed when the light coming across the screen hits it.
+
+The data sheet can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/dataSheets/LCD%20dataSheet.pdf
 
 **Peizo Speaker:**
 
