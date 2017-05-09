@@ -20,6 +20,10 @@ This is the sensor that was used to detect touch. The sensor reads various 8-bit
 
 https://www.youtube.com/watch?v=iruxVBYgoxQ
 
+The following link provides help if you want to use the other modes: https://learn.adafruit.com/adafruit-cap1188-breakout/downloads
+
+
+
 **Tilt Sensor:**
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/tilt%20sensor.PNG)
