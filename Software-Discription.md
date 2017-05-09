@@ -73,7 +73,8 @@ Essentially all that it is doing is checking to see if there is an incoming sign
 
 The library for this sensor needs to be included at the top of your code. I've included the some pin declarations that I didn't wire, simply because it wouldn't work correctly with the RF communication. I've also included the declarations for the other modes that the sensor has:
 
-```#include <Wire.h>
+```
+#include <Wire.h>
 #include <SPI.h>
 #include <Adafruit_CAP1188.h>
 
@@ -115,7 +116,8 @@ const int secretTouch[touchLength] = {1,8,4,2};
 
 The chip then needs to be initialized in the setup loop as shown below and if it isn't found, then the system will get stuck in a loop:
 
-```  // Initialize the sensor, if using i2c you can pass in the i2c address
+```  
+// Initialize the sensor, if using i2c you can pass in the i2c address
   // if (!cap.begin(0x28)) {
   if (!cap.begin()) {
     Serial.println("CAP1188 not found");
