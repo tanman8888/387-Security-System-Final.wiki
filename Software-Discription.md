@@ -172,7 +172,7 @@ I wanted to check when the doorknob was turned without the security codes being 
 attachInterrupt(0, tilt, RISING); //This creates an interrupt for when the value read at the tilt sensor is high
 ````
 
-I'm then able to call my tilt method whenever there is a closed connection with the circuit is completed with the ball completing the circuit.
+I'm then able to call my tilt method whenever there is a closed connection with the ball completing the circuit.
 
 **State Diagram:**
 
