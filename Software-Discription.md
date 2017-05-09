@@ -174,6 +174,10 @@ attachInterrupt(0, tilt, RISING); //This creates an interrupt for when the value
 
 I'm then able to call my tilt method whenever there is a closed connection with the ball completing the circuit.
 
+### **Upstairs:**
+
+
+
 **State Diagram:**
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/simple%20state%20diagram.PNG)
