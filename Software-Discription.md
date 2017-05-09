@@ -176,6 +176,164 @@ attachInterrupt(0, tilt, RISING); //This creates an interrupt for when the value
 
 I'm then able to call my tilt method whenever there is a closed connection with the ball completing the circuit.
 
+**State Machine:**
+
+I've provided detailed notes for my state machine to make it easier to read for you. Below is how the system moves through each state:
+
+```
+    int beingTouched[]={2};  //signal that sends to warn that someone is starting the touch password
+  int beingKnocked[]={3}; //signal that sends to warn that someone is knocking
+  int beingOpened[]={4}; //signal that sends to warn that someone is opening the door with permission
+  int beingRobbed[]={5}; //signal that sends to warn that someone is breaking in
+  int resetSystem[]={6};  //signal that sends when the system has been reset
+   STATE=NS;
+ switch(STATE){
+  case wait:
+    if(openDoor==1){    //if the tilt sensor is tripped
+    NS=BREAKIN;         //there is a break in or strong knock(cop or landlord)
+    openDoor=0;         //reset tilt sensor value to allow the interupt to be used again
+    }
+    else if (cap.touched()==16){  //touch value to reset the system
+      touchCounter=0;             //this is needed to ensure that the touch password isn't read correct when it isnt
+      NS=resetState;              // go to the reset state
+    
+    }
+    else if(cap.touched()>=1)   //if there is a touch, then start reading the touch password
+    NS=touchPass;               //this is the state that checks the touch password
+    else if (analogRead(knockSensor)>=1)    //if there is a knock then check the knock password
+    NS=knockPass;                            //the state that checks the knock password
+    else
+    NS=wait;        //System just waits if there is no inputs
+    break;
+  case touchPass:
+    if(openDoor==1){    //if the tilt sensor is tripped
+    NS=BREAKIN;         //there is a break in or strong knock (cop or landlord)
+    openDoor==0;        //reset tilt sensor value to allow the interupt to be used again
+    }
+    else if(pass==1){   //if either the touch or knock password was entered correctly
+    NS=in;              //then you get inside successfully
+    pass=0;             //this resets the value received from both the touch and knock password, which ensure that you don't get stuck in the in state
+    }
+    else if(cap.touched()==16){   //touch value to reset the system
+            pass=0;               //I was getting weird bugs without this
+      touchCounter=0;             //this is needed to ensure that the touch password isn't read correct when it isnt
+      NS=resetState;               // go to the reset state
+
+    }
+    else if (analogRead(knockSensor))   //if there is a knock then check the knock password
+    NS=knockPass;                     //the state that checks the knock password
+    else{
+    NS=wait;      //if no input then the system just waits
+    pass=0;        //weird bugs without this
+    }
+    break;
+  case knockPass:
+     if(openDoor==1){   //if the tilt sensor is tripped
+    NS=BREAKIN;         //there is a break in or strong knock (cop or landlor
+    openDoor=0;         //reset tilt sensor value to allow the interupt to be used again
+     }
+    else if(cap.touched()>=1)    //if either the touch or knock password was entered correctly
+    NS=touchPass;   // go to the reset state
+    else if (knockResponse.equals("OPENDOOR"))    //if the touch password was entered correctly
+    NS=in;    //then you get in successfully
+    else if (cap.touched()==16){    //touch value to reset the system
+    NS=resetState;    // go to the reset state
+    pass=0;   //I was getting weird bugs without this
+    touchCounter=0;   //this is needed to ensure that the touch password isn't read correct when it isnt
+    }
+    else
+    NS=wait;      // if no input then the system waits
+    break;
+  case BREAKIN: 
+    if(touchReading==16){       //touch value to reset the system
+      NS=resetState;      // go to the reset state
+      touchCounter=0;
+      pass=0;     //I was getting weird bugs without this
+      openDoor=0;   //This was only needed in this state for some reaons, without it, then the system will think that there is a break in
+    }
+    else
+    NS=BREAKIN;   //stay in the break in state
+    break;
+  case in:
+  touchReading=cap.touched();
+    if(touchReading==16){   //touch value to reset the system
+      NS=wait;              // if no input then the system waits
+      pass=0;     //I was getting weird bugs without this
+      touchCounter=0;       //this is needed to ensure that the touch password isn't read correct when it isnt
+    }
+    else
+    NS=in;      //Stay in the in state until the system is activated again
+    break;
+   case resetState:
+    touchCounter=0;   //reset coount value
+    
+    NS=wait;
+    break;
+ }
+````
+
+This wouldn't mean anything if you didn't know what happens in each state. All of the methods have been explained earlier in the wiki. I've provided details as to what is going on in each state in the code below:
+
+```
+ switch(STATE){
+ case wait:
+  Serial.println("wait");
+  break;
+ case touchPass:
+  Serial.println("touch");
+  pass=touchCheck();    //check the touch password
+  vw_send((uint8_t*)beingTouched, 1); //sending data through RF transimission (virtualwire function)
+  vw_wait_tx(); //waits until the message is sent (virtualwire function)
+  Serial.println("Sent"); //print "Sent" when the message has been sent
+  blink();    //blink to determine when the info is sent
+  delay(500);
+  break;
+ case knockPass:
+    knockResponse=knockCheck();
+    vw_send((uint8_t*)beingKnocked, 1); //sending data through RF transimission (virtualwire function)
+    vw_wait_tx(); //waits until the message is sent (virtualwire function)
+    Serial.println("Sent"); //print "Sent" when the message has been sent
+    blink();    //blink to notify that something was sent
+    delay(500);
+    break;
+ case BREAKIN:
+  touchReading=cap.touched();
+  if(touchReading==16){
+  vw_send((uint8_t*)resetSystem, 1); //sending data through RF transimission (virtualwire function)
+  vw_wait_tx(); //waits until the message is sent (virtualwire function)
+  Serial.println("Sent"); //print "Sent" when the message has been sent
+  blink();    // blink to notify that there is a message sent
+  }
+  else{
+  Serial.println("Get this guy");
+  vw_send((uint8_t*)beingRobbed, 1); //sending data through RF transimission (virtualwire function)
+  vw_wait_tx(); //waits until the message is sent (virtualwire function)
+  Serial.println("Sent"); //print "Sent" when the message has been sent
+  blink();       // blink to notify that there is a message sent
+  }
+  delay(500);
+  break;
+ case in:
+  Serial.println("INNNN");
+  vw_send((uint8_t*)beingOpened, 1); //sending data through RF transimission (virtualwire function)
+  vw_wait_tx(); //waits until the message is sent (virtualwire function)
+  Serial.println("Sent"); //print "Sent" when the message has been sent
+  blink();       // blink to notify that there is a message sent
+  delay(500);
+  break;
+ case resetState:
+    vw_send((uint8_t*)resetSystem, 1); //sending data through RF transimission (virtualwire function)
+  vw_wait_tx(); //waits until the message is sent (virtualwire function)
+  Serial.println("Sent"); //print "Sent" when the message has been sent
+  blink();     // blink to notify that there is a message sent
+  delay(500);
+ }
+````
+
+To make things easier to understand, I've provided a simple state diagram for my stystem:
+
+![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/simple%20state%20diagram.PNG)
+
 ### **Upstairs:**
 
 The device at the top of the stairs is meant to get the attention of the owner that there is someone at the door. It will indicate whether someone is knocking or trying to use the touch pass code through the LCD and a little piezo speaker. The speaker buzzes different tones for different entries from the door, that is knocks and touches. This is achieved through the simple tone(speaker,frequency,duration) function that is standard in the Arduino library. An example of this for a knock entry is shown below:
@@ -215,6 +373,4 @@ The LCD can then be used very easily wherever you want it. Remember that the LCD
         lcd.print("the touch entry");   //Finish the message
 ````
 
-**State Diagram:**
 
-![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/simple%20state%20diagram.PNG)
