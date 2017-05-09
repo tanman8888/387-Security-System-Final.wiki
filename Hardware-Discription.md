@@ -4,7 +4,7 @@
 
 ![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/arduino%20uno.PNG)
 
-I used two Arduuino Unos to operate this system simply because they are the cheaper Arduinos and they have enough memory to integrate everything nicely. Other microcontrollers can be used, but my code may need to be altered slightly.
+I used two Arduino Unos to operate this system simply because they are the cheaper Arduinos and they have enough memory to integrate everything nicely. Other microcontrollers can be used, but my code may need to be altered slightly.
 
 **Piezo Element:**
 
