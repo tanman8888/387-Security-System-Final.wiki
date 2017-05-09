@@ -178,7 +178,42 @@ I'm then able to call my tilt method whenever there is a closed connection with 
 
 ### **Upstairs:**
 
+The device at the top of the stairs is meant to get the attention of the owner that there is someone at the door. It will indicate whether someone is knocking or trying to use the touch pass code through the LCD and a little piezo speaker. The speaker buzzes different tones for different entries from the door, that is knocks and touches. This is achieved through the simple tone(speaker,frequency,duration) function that is standard in the Arduino library. An example of this for a knock entry is shown below:
 
+```
+tone(buzzerPin,200,700);
+````
+
+**LCD:**
+
+An LCD was used to notify the user of what is going on at the door. The library for the LCD that I used comes standard with the Arduino IDE and it's very easy to work with once you know what's going on. The code below is includes the library and declares the pins that will be used:
+
+```
+#include <LiquidCrystal.h>
+
+LiquidCrystal lcd(12,11,10,9,6,5);    //Declares the pins that the LCD will use
+````
+
+In the setup loop, you need to state the pins that will be writing to the LCD and you will also want to clear the LCD. If you want to write over something, then you have to clear the screen entirely. You can always move to the second row if you want to with the cursor(row,column) function, but to write over something, you have to clear it. This is demonstrated below:
+
+```
+  lcd.begin(16, 2);     //initializeds the LCD
+   
+   lcd.clear();   //You have to clear the LCD screan if you want to write over something
+   lcd.write("Noone's at"); //Write to the LCD
+   lcd.setCursor(0,1);    //It can only hold 16 characters long, so move to the second line
+   lcd.write("the door");   //Finish message
+````
+
+The LCD can then be used very easily wherever you want it. Remember that the LCD that I used can only have 16 characters across and 2 rows down. You can move through this with the cursor function explained above. An examole of how I used the LCD is shown below:
+
+```
+        lcd.clear();  //You have to clear the LCD screan if you want to write over something
+        blink();      //Blink to indicate that data was received
+        lcd.print("Someone's trying");   //Write to the LCD that someones touching the door
+        lcd.setCursor(0,1);             //It can only hold 16 characters long, so move to the second line
+        lcd.print("the touch entry");   //Finish the message
+````
 
 **State Diagram:**
 
