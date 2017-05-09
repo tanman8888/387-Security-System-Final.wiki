@@ -150,9 +150,8 @@ The piezo element creates a varying voltage, which can be read from one of the a
 ```  
 if (sensorReading >= thresholdHIGH) {
  
-    //Check to see if a Hard Knock matches the Secret Knock in the correct sequence.
-    if (secretKnock[secretCounter] == 1) {
- 
+    if (secretKnock[secretCounter] == 1) { //Check to see if a Hard Knock matches the Secret Knock
+                                           // in the correct sequence.
       //The Knock was correct, iterate the counter.
       secretCounter++;
       Serial.println("Correct");
