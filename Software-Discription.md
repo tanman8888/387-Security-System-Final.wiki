@@ -1,3 +1,7 @@
+My code for the transmitting end can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/myProject/finalCode/transmittingEnd
+
+My code for the receiving end can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/myProject/finalCode/recievingEnd
+
 ### **RF Links:**
 
 The transmitter and receiver is able to send character arrays one way. As I've explained earlier, you need to have to virtual wire library to use RF. This library is included with:
