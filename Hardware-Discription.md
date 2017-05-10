@@ -58,6 +58,13 @@ This is exactly the same as the peizo element discussed above. The only differen
 
 The data sheet can be found at: https://github.com/tanman8888/387-Security-System-Final/blob/master/dataSheets/piezoSpeakerDataSheet.pdf
 
+### **Transmitting End Circuit:**
+
+![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/transmitting_bb.jpg)
+
+### **Receiving End Circuit:**
+
+![](https://github.com/tanman8888/387-Security-System-Final/blob/master/Media/receivingEndCircuit_bb.jpg)
 
 
 
